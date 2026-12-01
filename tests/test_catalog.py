@@ -15,8 +15,8 @@ from gerda import catalog, datasets
 FIXTURE_DIR = Path(__file__).parent / "fixtures"
 
 
-def test_catalog_has_47_entries():
-    assert len(catalog.load_catalog()) == 47
+def test_catalog_has_50_entries():
+    assert len(catalog.load_catalog()) == 50
 
 
 def test_datasets_returns_dataframe():
@@ -33,7 +33,7 @@ def test_datasets_returns_dataframe():
         "formats",
         "candidate_info",
     ]
-    assert len(df) == 47
+    assert len(df) == 50
 
 
 def test_every_url_is_well_formed():
@@ -103,13 +103,13 @@ def test_rds_only_entries_do_not_advertise_csv():
     assert entry["csv_url"] is None
 
 
-def test_catalog_matches_r_0_8_2_snapshot():
+def test_catalog_matches_r_0_8_3_snapshot():
     """Guard all names, descriptions, paths, and structured metadata."""
     packaged = json.loads(
         files("gerda").joinpath("_catalog.json").read_text(encoding="utf-8")
     )
     authoritative = json.loads(
-        (FIXTURE_DIR / "r_catalog_0_8_2.json").read_text(encoding="utf-8")
+        (FIXTURE_DIR / "r_catalog_0_8_3.json").read_text(encoding="utf-8")
     )
     assert packaged == authoritative
 

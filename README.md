@@ -19,7 +19,7 @@ Requires Python 3.11+.
 ```python
 import gerda
 
-# List all 47 datasets with geography, years, boundary target, and formats
+# List all 50 datasets with geography, years, boundary target, and formats
 catalog = gerda.datasets()
 
 # Load federal county-level results
