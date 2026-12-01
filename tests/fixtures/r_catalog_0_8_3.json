@@ -168,6 +168,42 @@
     "candidate_info": false
   },
   {
+    "name": "federal_muni_unharm_raked",
+    "description": "Federal elections at the municipal level (1980-2025, unharmonized), with raked allocation of joint mail-in votes.",
+    "path": "federal_elections/municipality_level/final/federal_muni_unharm_raked",
+    "election_type": "federal",
+    "geographic_level": "municipality",
+    "year_start": 1980,
+    "year_end": 2025,
+    "boundary": "unharmonized",
+    "formats": "csv,rds",
+    "candidate_info": false
+  },
+  {
+    "name": "federal_muni_harm_21_raked",
+    "description": "Federal elections at the municipal level (1990-2025, harmonized to 2021 boundaries), with raked allocation of joint mail-in votes.",
+    "path": "federal_elections/municipality_level/final/federal_muni_harm_21_raked",
+    "election_type": "federal",
+    "geographic_level": "municipality",
+    "year_start": 1990,
+    "year_end": 2025,
+    "boundary": "2021",
+    "formats": "csv,rds",
+    "candidate_info": false
+  },
+  {
+    "name": "federal_muni_harm_25_raked",
+    "description": "Federal elections at the municipal level (1990-2025, harmonized to 2025 boundaries), with raked allocation of joint mail-in votes.",
+    "path": "federal_elections/municipality_level/final/federal_muni_harm_25_raked",
+    "election_type": "federal",
+    "geographic_level": "municipality",
+    "year_start": 1990,
+    "year_end": 2025,
+    "boundary": "2025",
+    "formats": "csv,rds",
+    "candidate_info": false
+  },
+  {
     "name": "federal_cty_unharm",
     "description": "Federal elections at the county level (1953-2025, unharmonized).",
     "path": "federal_elections/county_level/final/federal_cty_unharm",
