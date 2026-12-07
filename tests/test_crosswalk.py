@@ -18,9 +18,9 @@ def test_lookup_loads():
     assert len(lt) > 0
 
 
-def test_destinations_has_21_options():
-    """Mirrors the R docs: 21 destination columns excluding party_gerda."""
-    assert len(destinations()) == 21
+def test_destinations_has_24_options():
+    """Mirrors the R docs: 24 destination columns excluding party_gerda."""
+    assert len(destinations()) == 24
     assert "party_gerda" not in destinations()
 
 
@@ -94,3 +94,18 @@ def test_parties_not_in_parlgov_have_names_only():
 
 def test_afd_left_right_refreshed():
     assert party_crosswalk(["afd"], "left_right").iloc[0] == pytest.approx(8.8)
+
+
+def test_polpal_ids():
+    """Mirrors the R test of the PolPaL destinations (gerda 0.8.4)."""
+    ids = party_crosswalk(["cdu", "grune", "dkp", "kpd", "unknown"], "polpal_id")
+    assert ids.iloc[:3].tolist() == [1375.0, 1816.0, 9629.0]
+    assert ids.iloc[3:].isna().all()
+    split = ["grune", "linke_pds", "die_grauen"]
+    assert party_crosswalk(split, "polpal_id_earlier").tolist() == [10.0, 86.0, 1652.0]
+    assert party_crosswalk(split, "polpal_id_since").tolist() == [1994.0, 2009.0, 2017.0]
+
+
+def test_parlgov_id_changes():
+    assert math.isnan(party_crosswalk(["dkp"], "party_id").iloc[0])
+    assert party_crosswalk(["b90_gr", "grune"], "party_id").tolist() == [255.0, 772.0]

@@ -19,7 +19,7 @@ Requires Python 3.11+.
 ```python
 import gerda
 
-# List all 50 datasets with geography, years, boundary target, and formats
+# List all 58 datasets with geography, years, boundary target, and formats
 catalog = gerda.datasets()
 
 # Load federal county-level results
@@ -76,7 +76,7 @@ formats, and whether they contain candidate information.
 
 ## Party crosswalk
 
-Map GERDA party names to ParlGov attributes:
+Map GERDA party names to ParlGov attributes and PolPaL party IDs:
 
 ```python
 import gerda
@@ -92,8 +92,13 @@ gerda.party_crosswalk(["cdu", "afd"], "family_name_short")
 # 1    right
 ```
 
-See `gerda.crosswalk.destinations()` for the full list of 21 destination
-columns (party names, family, ideology scales, identifiers).
+See `gerda.crosswalk.destinations()` for the full list of 24 destination
+columns (party names, family, ideology scales, ParlGov IDs, and the PolPaL IDs
+`polpal_id`, `polpal_id_earlier` and `polpal_id_since`). Six party columns hold
+one party up to an election and a different party from then on (`grune`/`gruene`,
+`die_linke`/`linke_pds`, `graue`/`die_grauen`); for an election year before
+`polpal_id_since`, use `polpal_id_earlier`. PolPaL is licensed under ODC-By 1.0:
+cite it when you use these IDs.
 
 Parties that ParlGov does not cover, including BSW and WerteUnion, return their
 names but missing values for party family, ideology scales, and identifiers.

@@ -1,4 +1,4 @@
-"""gerda.party_crosswalk — map GERDA party names to ParlGov attributes."""
+"""gerda.party_crosswalk — map GERDA party names to ParlGov attributes and PolPaL IDs."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ def _available_destinations() -> list[str]:
 
 
 def party_crosswalk(party_gerda: Iterable[str | None], destination: str) -> pd.Series:
-    """Map GERDA party names to a column of ParlGov's view_party.
+    """Map GERDA party names to a column of the party crosswalk (ParlGov, PolPaL).
 
     Parameters
     ----------
