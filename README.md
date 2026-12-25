@@ -19,7 +19,7 @@ Requires Python 3.11+.
 ```python
 import gerda
 
-# List all 59 datasets with geography, years, boundary target, and formats
+# List all 62 datasets with geography, years, boundary target, and formats
 catalog = gerda.datasets()
 
 # Load federal county-level results
@@ -54,8 +54,7 @@ print(cache_dir())
 Downloaded files are reused until you ask for a new copy. The package does not
 check for newer data, so after a GERDA data release, or after upgrading this
 package, call `gerda.load(name, refresh=True)` once per dataset or delete the
-files in the cache directory. This also applies to the former `_raked` names,
-which load the default file.
+files in the cache directory.
 
 Cached files keep their original dataset names (e.g. `federal_cty_harm.rds`),
 so it's safe to inspect or prune the cache by hand. RDS files are read with
@@ -71,7 +70,7 @@ file:
 
 | Files | Vote count |
 |---|---|
-| `federal_muni_unharm`, `federal_muni_unharm_proportional`, `federal_cty_unharm` | `share * number_voters` (all voters, including invalid votes) |
+| `federal_muni_unharm`, `federal_muni_unharm_raked`, `federal_muni_unharm_proportional`, `federal_cty_unharm` | `share * number_voters` (all voters, including invalid votes) |
 | All other files with party shares, including the harmonized federal files and all first-vote files (`_first`) | `share * valid_votes` |
 
 `federal_muni_raw` holds vote counts, not shares. The `_long` files and
@@ -88,6 +87,8 @@ formats, and whether they contain candidate information.
 - `federal_wkr_*`: federal constituencies, keyed by `wkr_nr`, vote type (`stimme`)
   and election year; long files additionally identify party.
   `federal_wkr_2021_on_2025` has only the 2021 result and no year column.
+- `federal_muni_*_raked`: the same files as `federal_muni_unharm`,
+  `federal_muni_harm_21` and `federal_muni_harm_25`.
 - `ltw_wkr_*`: state constituencies, keyed by state, `wkr_nr`, vote type
   (`stimme`) and election year; long files additionally identify party.
 - `landrat_unharm`: county-executive elections, identified by `ags`, election

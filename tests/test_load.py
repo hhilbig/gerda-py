@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib
+import warnings
 from pathlib import Path
 
 import pandas as pd
@@ -159,9 +160,10 @@ def test_as_polars_missing_dep_raises(tmp_cache, fixture_bytes, monkeypatch):
 @pytest.mark.parametrize(
     "base", ["federal_muni_unharm", "federal_muni_harm_21", "federal_muni_harm_25"]
 )
-def test_raked_names_load_default_file(tmp_cache, fixture_bytes, base):
-    url = _serve(base, fixture_bytes)
-    with pytest.warns(FutureWarning, match="no longer a separate dataset"):
+def test_raked_names_load_their_own_file(tmp_cache, fixture_bytes, base):
+    url = _serve(base + "_raked", fixture_bytes)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
         df = load(base + "_raked")
     assert isinstance(df, pd.DataFrame)
     assert responses.calls[-1].request.url == url

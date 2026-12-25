@@ -17,13 +17,6 @@ _DEPRECATED_FEDERAL_MUNI_HARM_MSG = (
 )
 
 
-# gerda 0.2.2 listed the raked files separately; they became the default files.
-_RAKED_TO_DEFAULT = {
-    f"{base}_raked": base
-    for base in ("federal_muni_unharm", "federal_muni_harm_21", "federal_muni_harm_25")
-}
-
-
 def load(
     name: str,
     *,
@@ -51,10 +44,10 @@ def load(
     Notes
     -----
     Party columns hold vote shares as fractions of 1. In
-    ``federal_muni_unharm``, ``federal_muni_unharm_proportional`` and
-    ``federal_cty_unharm`` they are shares of all voters, including those who
-    cast an invalid vote: the vote count is ``share * number_voters``. All other
-    files with party shares, including the harmonized federal files and all
+    ``federal_muni_unharm``, ``federal_muni_unharm_raked``,
+    ``federal_muni_unharm_proportional`` and ``federal_cty_unharm``
+    they are shares of all voters, including those who cast an invalid vote: the
+    vote count is ``share * number_voters``. All other files with party shares, including the harmonized federal files and all
     first-vote files, use valid votes: the count is ``share * valid_votes``.
     ``federal_muni_raw`` holds vote counts.
     """
@@ -65,18 +58,6 @@ def load(
 
     if name == "federal_muni_harm":
         raise KeyError(_DEPRECATED_FEDERAL_MUNI_HARM_MSG)
-
-    if name in _RAKED_TO_DEFAULT:
-        default = _RAKED_TO_DEFAULT[name]
-        warnings.warn(
-            f"'{name}' is no longer a separate dataset: since the December 2026 data "
-            f"release the default file '{default}' uses the raked allocation of joint "
-            f"mail-in votes. Loading '{default}' instead. The earlier rule is available "
-            f"as '{default}_proportional'.",
-            FutureWarning,
-            stacklevel=2,
-        )
-        name = default
 
     try:
         entry = catalog.find(name)

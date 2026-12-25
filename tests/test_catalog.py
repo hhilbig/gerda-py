@@ -16,7 +16,7 @@ FIXTURE_DIR = Path(__file__).parent / "fixtures"
 
 
 def test_catalog_has_59_entries():
-    assert len(catalog.load_catalog()) == 59
+    assert len(catalog.load_catalog()) == 62
 
 
 def test_datasets_returns_dataframe():
@@ -33,7 +33,7 @@ def test_datasets_returns_dataframe():
         "formats",
         "candidate_info",
     ]
-    assert len(df) == 59
+    assert len(df) == 62
 
 
 def test_every_url_is_well_formed():
@@ -136,9 +136,8 @@ def test_no_current_boundary_label():
 def test_december_2026_release_entries():
     entries = datasets().set_index("data_name")
     for base in ("federal_muni_unharm", "federal_muni_harm_21", "federal_muni_harm_25"):
-        for suffix in ("_first", "_proportional", "_first_proportional"):
+        for suffix in ("_first", "_raked", "_proportional", "_first_proportional"):
             assert base + suffix in entries.index
-        assert base + "_raked" not in entries.index
         assert entries.loc[base, "year_start"] == 1980
     for name in ("european_muni_unharm_proportional", "european_muni_harm_proportional"):
         assert name in entries.index

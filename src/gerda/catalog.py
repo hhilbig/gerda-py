@@ -1,4 +1,4 @@
-"""Dataset catalog: list of 59 GERDA datasets with their GitHub paths."""
+"""Dataset catalog: list of 62 GERDA datasets with their GitHub paths."""
 
 from __future__ import annotations
 
