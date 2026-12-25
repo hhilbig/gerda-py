@@ -15,8 +15,8 @@ from gerda import catalog, datasets
 FIXTURE_DIR = Path(__file__).parent / "fixtures"
 
 
-def test_catalog_has_58_entries():
-    assert len(catalog.load_catalog()) == 58
+def test_catalog_has_59_entries():
+    assert len(catalog.load_catalog()) == 59
 
 
 def test_datasets_returns_dataframe():
@@ -33,7 +33,7 @@ def test_datasets_returns_dataframe():
         "formats",
         "candidate_info",
     ]
-    assert len(df) == 58
+    assert len(df) == 59
 
 
 def test_every_url_is_well_formed():
@@ -103,13 +103,13 @@ def test_rds_only_entries_do_not_advertise_csv():
     assert entry["csv_url"] is None
 
 
-def test_catalog_matches_r_0_8_4_snapshot():
+def test_catalog_matches_r_0_8_5_snapshot():
     """Guard all names, descriptions, paths, and structured metadata."""
     packaged = json.loads(
         files("gerda").joinpath("_catalog.json").read_text(encoding="utf-8")
     )
     authoritative = json.loads(
-        (FIXTURE_DIR / "r_catalog_0_8_4.json").read_text(encoding="utf-8")
+        (FIXTURE_DIR / "r_catalog_0_8_5.json").read_text(encoding="utf-8")
     )
     assert packaged == authoritative
 
@@ -143,3 +143,14 @@ def test_december_2026_release_entries():
     for name in ("european_muni_unharm_proportional", "european_muni_harm_proportional"):
         assert name in entries.index
     assert entries.loc["federal_wkr_unharm", "year_start"] == 1949
+
+
+def test_late_december_2026_updates():
+    entries = catalog.load_catalog().set_index("data_name")
+    lists = entries.loc["municipal_lists_unharm"]
+    assert (lists["year_start"], lists["year_end"]) == (2020, 2020)
+    assert lists["rds_url"].endswith("/municipal_lists_unharm.rds")
+    for name in ("state_harm_21", "state_harm_23", "state_harm_25"):
+        assert entries.loc[name, "year_start"] == 1946, name
+        assert "1946-2026" in entries.loc[name, "description"], name
+    assert entries.loc["county_elec_harm_21_muni", "year_start"] == 1990

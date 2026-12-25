@@ -20,6 +20,7 @@ NEW_DATASETS = [
     ("landrat_unharm", {"ags", "election_date"}),
     ("landrat_candidates", {"ags", "candidate_name"}),
     ("county_council_seats", {"county", "year"}),
+    ("municipal_lists_unharm", {"ags", "list_nr", "party", "votes", "seats"}),
 ]
 
 

@@ -19,7 +19,7 @@ Requires Python 3.11+.
 ```python
 import gerda
 
-# List all 58 datasets with geography, years, boundary target, and formats
+# List all 59 datasets with geography, years, boundary target, and formats
 catalog = gerda.datasets()
 
 # Load federal county-level results
@@ -68,6 +68,8 @@ formats, and whether they contain candidate information.
   year; long files additionally identify vote type and party.
 - `landrat_unharm`: county-executive elections, identified by `ags`, election
   date, and round. `landrat_candidates` adds person-level candidates.
+- `municipal_lists_unharm`: every list in the Bayern 2020 council elections with
+  votes and seats, identified by `ags` and `list_nr`. No other state or year.
 - `county_council_seats`: annual county seat composition on 2021 county
   boundaries, identified by county and year.
 - `federal_cty_unharm`: use `county_code` and `election_year`. The legacy
