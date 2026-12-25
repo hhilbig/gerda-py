@@ -29,7 +29,7 @@ def party_crosswalk(party_gerda: Iterable[str | None], destination: str) -> pd.S
         Iterable of GERDA party names (lowercase, underscores). Unknown names
         return NA.
     destination
-        Target column. See ``party_crosswalk.destinations()`` for options.
+        Target column. See ``gerda.crosswalk.destinations()`` for options.
 
     Returns
     -------

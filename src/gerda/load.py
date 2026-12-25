@@ -39,12 +39,24 @@ def load(
         Dataset name (see ``gerda.datasets()``). A trailing ``.rds`` or ``.csv``
         is stripped if present.
     refresh
-        If True, bypass the local cache and re-download from GitHub.
+        If True, bypass the local cache and re-download from GitHub. Downloaded
+        files are otherwise reused without checking for newer data, also after
+        an upgrade of this package.
     as_polars
         If True, return a ``polars.DataFrame`` instead of pandas. Requires the
         ``polars`` extra (``pip install gerda[polars]``).
     verbose
         Emit progress messages.
+
+    Notes
+    -----
+    Party columns hold vote shares as fractions of 1. In
+    ``federal_muni_unharm``, ``federal_muni_unharm_proportional`` and
+    ``federal_cty_unharm`` they are shares of all voters, including those who
+    cast an invalid vote: the vote count is ``share * number_voters``. All other
+    files with party shares, including the harmonized federal files and all
+    first-vote files, use valid votes: the count is ``share * valid_votes``.
+    ``federal_muni_raw`` holds vote counts.
     """
     if not isinstance(name, str) or not name:
         raise TypeError("name must be a non-empty string")

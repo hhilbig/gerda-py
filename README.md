@@ -43,7 +43,7 @@ seats = gerda.load("county_council_seats")
 
 Files are downloaded from the [GERDA data repository](https://github.com/awiedem/german_election_data)
 and cached in a platform-specific user cache directory: `~/.cache/gerda/` on
-Linux, `~/Library/Caches/gerda/` on macOS, `%LOCALAPPDATA%\gerda\Cache\gerda`
+Linux, `~/Library/Caches/gerda/` on macOS, `%LOCALAPPDATA%\gerda\gerda\Cache`
 on Windows. The exact path is available at runtime:
 
 ```python
@@ -51,10 +51,33 @@ from gerda.cache import cache_dir
 print(cache_dir())
 ```
 
+Downloaded files are reused until you ask for a new copy. The package does not
+check for newer data, so after a GERDA data release, or after upgrading this
+package, call `gerda.load(name, refresh=True)` once per dataset or delete the
+files in the cache directory. This also applies to the former `_raked` names,
+which load the default file.
+
 Cached files keep their original dataset names (e.g. `federal_cty_harm.rds`),
 so it's safe to inspect or prune the cache by hand. RDS files are read with
 [`pyreadr`](https://github.com/ofajardo/pyreadr); column dtypes (notably
-string AGS codes with leading zeros) are preserved automatically.
+string AGS codes with leading zeros) are preserved automatically. One published
+file, `ags_crosswalks`, stores `ags` as a number; convert it before merging with
+`df["ags"].astype(int).astype(str).str.zfill(8)`.
+
+## Vote shares
+
+Party columns hold vote shares as fractions of 1. The denominator depends on the
+file:
+
+| Files | Vote count |
+|---|---|
+| `federal_muni_unharm`, `federal_muni_unharm_proportional`, `federal_cty_unharm` | `share * number_voters` (all voters, including invalid votes) |
+| All other files with party shares, including the harmonized federal files and all first-vote files (`_first`) | `share * valid_votes` |
+
+`federal_muni_raw` holds vote counts, not shares. The `_long` files and
+`municipal_lists_unharm` have counts in `votes` and shares in `vote_share`. When
+summing parties, leave out columns that repeat others: `far_right`, `far_left`,
+`far_left_w_linke`, and `cdu_csu` in files that also have `cdu` and `csu`.
 
 ## Dataset keys
 
@@ -62,10 +85,11 @@ The structured columns returned by `gerda.datasets()` can be used to select
 datasets by election type, geographic level, years, boundary target, available
 formats, and whether they contain candidate information.
 
-- `federal_wkr_*`: federal constituencies, keyed by `wkr_nr` and election year;
-  long files additionally identify vote type (`stimme`) and party.
-- `ltw_wkr_*`: state constituencies, keyed by state, `wkr_nr`, and election
-  year; long files additionally identify vote type and party.
+- `federal_wkr_*`: federal constituencies, keyed by `wkr_nr`, vote type (`stimme`)
+  and election year; long files additionally identify party.
+  `federal_wkr_2021_on_2025` has only the 2021 result and no year column.
+- `ltw_wkr_*`: state constituencies, keyed by state, `wkr_nr`, vote type
+  (`stimme`) and election year; long files additionally identify party.
 - `landrat_unharm`: county-executive elections, identified by `ags`, election
   date, and round. `landrat_candidates` adds person-level candidates.
 - `municipal_lists_unharm`: every list in the Bayern 2020 council elections with
@@ -103,7 +127,8 @@ one party up to an election and a different party from then on (`grune`/`gruene`
 cite it when you use these IDs.
 
 Parties that ParlGov does not cover, including BSW and WerteUnion, return their
-names but missing values for party family, ideology scales, and identifiers.
+names but missing values for party family, ideology scales, and ParlGov
+identifiers. BSW has a `polpal_id`.
 
 ## Scope
 
@@ -115,6 +140,6 @@ need them, use the R package.
 
 ## Citation
 
-Heddesheimer, Sichart, Wiedemann, and Hilbig.
-"German Elections Database (GERDA)."
+Heddesheimer, Hilbig, Sichart, and Wiedemann.
+"GERDA: The German Election Database."
 *Scientific Data* (2025). [doi:10.1038/s41597-025-04811-5](https://doi.org/10.1038/s41597-025-04811-5)

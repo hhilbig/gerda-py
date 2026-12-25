@@ -114,12 +114,12 @@ def test_catalog_matches_r_0_8_5_snapshot():
     assert packaged == authoritative
 
 
-def test_year_ranges_match_r_0_8_2():
-    """Ranges corrected in R gerda 0.8.2 to match the published files."""
+def test_year_ranges_match_published_files():
+    """Ranges corrected in R gerda 0.8.2 and 0.8.5 to match the published files."""
     entries = datasets().set_index("data_name")
     expected = {
         "state_unharm": (1946, 2026),
-        "state_harm": (1946, 2025),
+        "state_harm": (1990, 2020),
         "federal_cty_unharm": (1953, 2025),
         "european_muni_harm": (2009, 2024),
         "mayoral_unharm": (1945, 2026),

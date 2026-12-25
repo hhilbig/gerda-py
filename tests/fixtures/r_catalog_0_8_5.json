@@ -25,7 +25,7 @@
   },
   {
     "name": "municipal_harm_25",
-    "description": "Local elections at the municipal level (1969-2026, harmonized to 2025 boundaries).",
+    "description": "Local elections at the municipal level (1969-2026, harmonized to 2025 boundaries; before 1990 only Rheinland-Pfalz).",
     "path": "municipal_elections/final/municipal_harm_25",
     "election_type": "municipal",
     "geographic_level": "municipality",
@@ -61,12 +61,12 @@
   },
   {
     "name": "state_harm",
-    "description": "State elections at the municipal level (1946-2025, harmonized; legacy file kept for backward compatibility, use state_harm_21 or state_harm_25 instead).",
+    "description": "State elections at the municipal level (1990-2020, harmonized; legacy file kept for backward compatibility, use state_harm_21 or state_harm_25 instead).",
     "path": "state_elections/final/state_harm",
     "election_type": "state",
     "geographic_level": "municipality",
-    "year_start": 1946,
-    "year_end": 2025,
+    "year_start": 1990,
+    "year_end": 2020,
     "boundary": "harmonized",
     "formats": "csv,rds",
     "candidate_info": false
