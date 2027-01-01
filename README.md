@@ -59,9 +59,9 @@ files in the cache directory.
 Cached files keep their original dataset names (e.g. `federal_cty_harm.rds`),
 so it's safe to inspect or prune the cache by hand. RDS files are read with
 [`pyreadr`](https://github.com/ofajardo/pyreadr); column dtypes (notably
-string AGS codes with leading zeros) are preserved automatically. One published
-file, `ags_crosswalks`, stores `ags` as a number; convert it before merging with
-`df["ags"].astype(int).astype(str).str.zfill(8)`.
+string AGS codes with leading zeros) are preserved automatically. Copies of
+`ags_crosswalks` downloaded before 1 January 2027 store `ags` as a number; call
+`gerda.load("ags_crosswalks", refresh=True)` once to get the corrected file.
 
 ## Vote shares
 
